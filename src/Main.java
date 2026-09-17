@@ -15,16 +15,11 @@ public static CounterResult countBreakfast(Food[] breakfast, Food find, boolean 
     return new CounterResult(count, calories);
 }
 
-public static CounterResult printBreakfast(Food[] breakfast, boolean countCalories, boolean sort) {
-    int count = 0;
-    int calories = 0;
+public static void printBreakfast(Food[] breakfast, boolean countCalories) {
     for (Food item : breakfast) {
-        count++;
         if (countCalories)
-            calories += item.calculateCalories();
-        IO.println(item.toString());
+            IO.println(item.toString());
     }
-    return new CounterResult(count, calories);
 }
 
 void main(String[] args) {
@@ -51,12 +46,12 @@ void main(String[] args) {
     }
 
     Food[] breakfast = {
-            new Milk("Тестовое молоко 1", 11.5),
-            new Eggs("Тестовые яйца 1", 5),
-            new Milk("Тестовое молоко 3", 11.5),
-            new Eggs("Тестовые яйца 3", 5),
-            new Milk("Тестовое молоко 2", 11.5),
-            new Eggs("Тестовые яйца 2", 5),
+            new Milk("Бурёнушка", 11.5),
+            new Eggs("Савушкин продугт", 5),
+            new Milk("Бычок", 11.5),
+            new Eggs("Деревенские", 5),
+            new Milk("Сельское", 11.5),
+            new Eggs("Вкусные", 5),
     };
 
     Food find = new Milk("Тестовое молоко 1", 11.5);
@@ -71,5 +66,5 @@ void main(String[] args) {
     IO.println("Milk count: " + result.count());
     if (countCalories)
         IO.println("Milk calories: " + result.calories());
-    printBreakfast(breakfast, countCalories, true);
+    printBreakfast(breakfast, countCalories);
 }
