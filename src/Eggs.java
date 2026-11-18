@@ -14,12 +14,12 @@ public class Eggs extends Food {
 
     @Override
     public boolean equals(Object obj) {
-        if (obj.getClass() != Eggs.class) return false;
+        if (obj == null || obj.getClass() != Eggs.class) return false;
         return ((Eggs) obj).number == this.number;
     }
 
     @Override
-    protected int calculateCalories() {
+    public int calculateCalories() {
         int baseValue = 90;
         return baseValue * this.number;
     }

@@ -1,14 +1,10 @@
 public class Milk extends Food {
-    private double fat;
-    private String name;
+    private final double fat;
+    private final String name;
 
     public Milk( String name, double fat) {
         this.name = name;
         this.fat = fat;
-    }
-
-    public double getFat() {
-        return this.fat;
     }
 
     @Override
@@ -18,7 +14,7 @@ public class Milk extends Food {
 
     @Override
     public boolean equals(Object o) {
-        if (o.getClass() != Milk.class) return false;
+        if (o == null || o.getClass() != Milk.class) return false;
         return ((Milk) o).fat == this.fat;
     }
 
@@ -28,7 +24,7 @@ public class Milk extends Food {
     }
 
     @Override
-    protected int calculateCalories() {
+    public int calculateCalories() {
         return (int) (32 + 9 * this.fat);
     }
 }

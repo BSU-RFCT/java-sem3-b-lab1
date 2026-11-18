@@ -1,4 +1,4 @@
-public abstract class Food {
+public abstract class Food implements Nutritious {
     @Override
     public int hashCode() {
         return getClass().hashCode();
@@ -6,5 +6,6 @@ public abstract class Food {
 
     protected abstract String getName();
 
-    protected abstract int calculateCalories();
+    @Override
+    public abstract int calculateCalories();
 }

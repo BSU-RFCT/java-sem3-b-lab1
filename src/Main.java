@@ -1,5 +1,3 @@
-import java.util.Arrays;
-
 public static CounterResult countBreakfast(Food[] breakfast, Food find, boolean countCalories) {
     int count = 0;
     int calories = 0;
@@ -18,7 +16,9 @@ public static CounterResult countBreakfast(Food[] breakfast, Food find, boolean 
 public static void printBreakfast(Food[] breakfast, boolean countCalories) {
     for (Food item : breakfast) {
         if (countCalories)
-            IO.println(item.toString());
+            System.out.println(item + " | calories: " + item.calculateCalories());
+        else
+            System.out.println(item);
     }
 }
 
@@ -28,20 +28,19 @@ void main(String[] args) {
     int sortVariant = 0;
 
     for (int i = 0; i < args.length; i++) {
-        if (args[i].equals("-count"))
+        if (args[i].equals("-count")) {
             countCalories = true;
-        if (args[i].equals("-sort")) {
+        } else if (args[i].equals("-sort")) {
             needSort = true;
-
             if (i + 1 < args.length) {
                 try {
                     sortVariant = Integer.parseInt(args[i + 1]);
+                    i++;
                 } catch (NumberFormatException e) {
                     System.out.println("Неверный формат сортировки.");
                     sortVariant = 1;
                 }
             }
-            break;
         }
     }
 
@@ -63,8 +62,8 @@ void main(String[] args) {
 
     CounterResult result = countBreakfast(breakfast, find, countCalories);
 
-    IO.println("Milk count: " + result.count());
+    System.out.println("Milk count: " + result.count());
     if (countCalories)
-        IO.println("Milk calories: " + result.calories());
+        System.out.println("Milk calories: " + result.calories());
     printBreakfast(breakfast, countCalories);
 }
